@@ -24,7 +24,7 @@ export const PRODUCTS = [
     fit: 'Regular',
     options: { Size: ['M', 'L', 'XL'], Colour: ['Off White', 'Black'] },
     colourPhotos: { 'Off White': '/img/shop/hamper-uhaul-tee-white-front.jpg', 'Black': '/img/shop/hamper-uhaul-tee-black-front.jpg' },
-    stock: { 'M|Off White': 1, 'L|Off White': 4, 'XL|Off White': 4, 'M|Black': 2, 'L|Black': 3, 'XL|Black': 3 },
+    stock: { 'M|Off White': 3, 'L|Off White': 4, 'XL|Off White': 4, 'M|Black': 4, 'L|Black': 8, 'XL|Black': 5 }, // top-up added 14 Dec
   },
   {
     id: 'gfp-nwa-tee',
@@ -70,7 +70,7 @@ export const PRODUCTS = [
     description: 'The Generic Foiling 5-panel camp cap.',
     options: { Colour: ['Wine & Black', 'Navy & White', 'Grey, Blue & Green', 'Navy & Yellow', 'Black'] },
     colourPhotos: { 'Wine & Black': '/img/shop/hamper-gf-cap-wine-front.jpg', 'Navy & White': '/img/shop/hamper-gf-cap-navywhite-front.jpg', 'Grey, Blue & Green': '/img/shop/hamper-gf-cap-greenblue-front.jpg', 'Navy & Yellow': '/img/shop/hamper-gf-cap-navyyellow-front.jpg', 'Black': '/img/shop/hamper-gf-cap-black-front.jpg' },
-    stock: { 'Wine & Black': 2, 'Navy & White': 2, 'Grey, Blue & Green': 3, 'Navy & Yellow': 3, 'Black': 3 },
+    stock: { 'Wine & Black': 4, 'Navy & White': 4, 'Grey, Blue & Green': 3, 'Navy & Yellow': 4, 'Black': 3 }, // top-up added 14 Dec
   },
   {
     id: 'gfp-podcast-cap',
