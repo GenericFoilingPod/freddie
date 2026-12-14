@@ -70,7 +70,7 @@ export const PRODUCTS = [
     description: 'The Generic Foiling 5-panel camp cap.',
     options: { Colour: ['Wine & Black', 'Navy & White', 'Grey, Blue & Green', 'Navy & Yellow', 'Black'] },
     colourPhotos: { 'Wine & Black': '/img/shop/hamper-gf-cap-wine-front.jpg', 'Navy & White': '/img/shop/hamper-gf-cap-navywhite-front.jpg', 'Grey, Blue & Green': '/img/shop/hamper-gf-cap-greenblue-front.jpg', 'Navy & Yellow': '/img/shop/hamper-gf-cap-navyyellow-front.jpg', 'Black': '/img/shop/hamper-gf-cap-black-front.jpg' },
-    stock: { 'Wine & Black': 4, 'Navy & White': 4, 'Grey, Blue & Green': 3, 'Navy & Yellow': 4, 'Black': 3 }, // top-up added 14 Dec
+    stock: { 'Wine & Black': 3, 'Navy & White': 4, 'Grey, Blue & Green': 3, 'Navy & Yellow': 4, 'Black': 3 }, // top-up added 14 Dec
   },
   {
     id: 'gfp-podcast-cap',
