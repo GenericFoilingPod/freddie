@@ -322,7 +322,7 @@
     }).join('');
     const subtotal = basket.reduce((t, i) => t + products.find(p => p.id === i.id).price * i.qty, 0);
     const region = shipping.find(r => r.id === regionSelect.value) || shipping[0];
-    // Large-letter rate for up to 2 tees plus flat extras; a hat, coffee or 3+ tees needs a small parcel
+    // Large-letter rate for up to 2 tees, caps or beanies plus flat extras; coffee or 3+ tees, caps or beanies needs a small parcel
     const qtyOf = c => basket.reduce((n, i) => n + (products.find(p => p.id === i.id).post === c ? i.qty : 0), 0);
     const letter = qtyOf('parcel') === 0 && qtyOf('tee') <= 2 && qtyOf('flat') <= 6;
     const postage = letter && qtyOf('tee') === 0 && region.flat != null ? region.flat : letter ? region.small : region.large; // stickers / air fresheners alone: 2nd class letter

@@ -239,10 +239,10 @@ export const stockFor = (product, choice) => product.stock[variantKey(product, c
 
 export const postageFor = (region, itemCount) => (itemCount >= 3 ? region.large : region.small);
 
-// How an item travels: 'tee' (tees and beanies) fits a large letter, two at most; 'flat' (stickers, air fresheners)
-// slips in alongside, and anything else (hats, coffee) needs the small parcel.
+// How an item travels: 'tee' (tees, caps and beanies) fits a large letter, two at most; 'flat' (stickers, air fresheners)
+// slips in alongside, and anything else (coffee) needs the small parcel.
 const FLAT_ITEMS = ['gfp-stickers', 'gfp-air-freshener'];
-export const postClassOf = p => (p.id.includes('-tee') || p.id === 'gfp-beanie' ? 'tee' : FLAT_ITEMS.includes(p.id) ? 'flat' : 'parcel');
+export const postClassOf = p => (p.id.includes('-tee') || p.id.endsWith('-cap') || p.id === 'gfp-beanie' ? 'tee' : FLAT_ITEMS.includes(p.id) ? 'flat' : 'parcel');
 for (const p of PRODUCTS) p.post = postClassOf(p);
 
 // Shop postage for a basket of [{ post, qty }]: large letter if it is only tees (2 max) and flat extras
