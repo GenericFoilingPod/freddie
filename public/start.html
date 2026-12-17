@@ -118,7 +118,7 @@ HOW TO TALK TO ME (please stick to this the whole time, today and every time aft
 
 The folder you're in right now (Documents &gt; GFP-Website) is where the website should live. Please get me set up:
 
-1. GITHUB ACCOUNT. The website is kept on GitHub, in Ben's project "benfgillespie/freddie". I don't have an account yet. Walk me through signing up at https://github.com/signup (free plan), confirming my email, and turning on two-factor login (a passkey with Touch ID is easiest, and remind me to save my recovery codes somewhere safe). Then tell me to message Ben my GitHub username so he can invite me, and how to accept the invite when the email arrives. Wait until I say I've accepted.
+1. GITHUB ACCOUNT. The website is kept on GitHub, in my own project called "freddie". If I'm not logged in to GitHub on this Mac, walk me through logging in (or signing up at https://github.com/signup on the free plan if I've lost my account), and turning on two-factor login (a passkey with Touch ID is easiest, and remind me to save my recovery codes somewhere safe).
 
 2. BEHIND-THE-SCENES BITS. Install whatever my Mac needs to work on the site (Git, the GitHub tool and Node.js) in the simplest way. If a box pops up asking to install "command line developer tools", tell me to click Install. Then help me log in to GitHub (I'll do the browser part), and set things up with my name and email.
 
@@ -182,7 +182,7 @@ If you get stuck on anything, write me a short message I can copy and send to Be
     <div class="need">
       <h3 style="margin-top:0">The short version</h3>
       <ul>
-        <li><strong>Hosting goes from &ldquo;something you pay Hostinger&rdquo; to &pound;0.</strong> The site runs on Ben&rsquo;s Vercel account, which he already pays for, and the GFP site fits comfortably inside it.</li>
+        <li><strong>Hosting goes from &ldquo;something you pay Hostinger&rdquo; to &pound;0.</strong> The site runs on your own free Cloudflare account, and the GFP site fits comfortably inside the free plan.</li>
         <li><strong>The domain, podcast hosting and newsletter don&rsquo;t change.</strong></li>
         <li><strong>For the shop, we recommend Stripe Payment Links:</strong> no monthly fee, about 2.3% on a typical tee order, and checkout with Apple Pay and Google Pay.</li>
         <li><strong>Avoid Snipcart</strong> (what the new site is wired for at the moment) unless you sell more than about &pound;780 of merch every month. Below that it&rsquo;s a flat ~&pound;16/month on top of card fees.</li>
@@ -216,8 +216,8 @@ If you get stuck on anything, write me a short message I can copy and send to Be
         <thead><tr><th>Piece</th><th>What it does</th><th>Cost to GFP</th></tr></thead>
         <tbody>
           <tr><td><strong>GitHub</strong></td><td>Stores the website&rsquo;s files and every past version, so nothing is ever lost and you can undo anything.</td><td>Free</td></tr>
-          <tr><td><strong>Vercel</strong> (Ben&rsquo;s Pro account)</td><td>Puts the website on the internet. Fast, secure (https), and it updates within seconds of a change.</td><td><strong>&pound;0</strong>. Ben&rsquo;s Pro plan ($20/month) already covers it, and the GFP site uses a tiny fraction of the included allowance.</td></tr>
-          <tr><td><strong>Domain</strong></td><td>genericfoilingpod.com. It stays yours and simply points at Vercel instead of Hostinger.</td><td>Same as now (about $13&ndash;20/year)</td></tr>
+          <tr><td><strong>Cloudflare</strong> (your own free account)</td><td>Puts the website on the internet, keeps the shop&rsquo;s sales records and looks after the domain. Fast, secure (https), and it updates within a couple of minutes of a change.</td><td><strong>&pound;0</strong>. The free plan, with no card on the account, so it can&rsquo;t bill you.</td></tr>
+          <tr><td><strong>Domain</strong></td><td>genericfoilingpod.com. It stays yours and simply points at Cloudflare.</td><td>Same as now (about $13&ndash;20/year)</td></tr>
           <tr><td><strong>Spotify for Creators</strong></td><td>Hosts the episodes. The new site reads the feed automatically, so new episodes appear without anyone touching the website.</td><td>Free (no change)</td></tr>
           <tr><td><strong>Mailchimp</strong></td><td>Newsletter sign-ups go straight into your existing list.</td><td>Free tier (no change)</td></tr>
           <tr><td><strong>Resend</strong></td><td>Sends contact-form messages to thegenericfoilingpod@gmail.com.</td><td>Free. The free plan covers far more than a podcast contact form needs</td></tr>
@@ -300,18 +300,18 @@ If you get stuck on anything, write me a short message I can copy and send to Be
         <li><strong>Set up Stripe</strong> in the podcast&rsquo;s name and create a Payment Link for each product (Claude can walk you through it). Then we swap the site&rsquo;s shop buttons over.</li>
         <li><strong>Switch on the contact form</strong> so messages reach the GFP Gmail.</li>
         <li><strong>Redirect old addresses</strong> so existing links keep working: <code>/about-us</code> &rarr; <code>/about</code>, <code>/episodes-list</code> &rarr; <code>/episodes</code>, and the old episode pages &rarr; the episodes list.</li>
-        <li><strong>Point the domain at Vercel.</strong> This means changing two settings in WordPress.com&rsquo;s domain panel. Ben does the Vercel side. The site switches over within an hour or so, with no downtime.</li>
+        <li><strong>Point the domain at Cloudflare.</strong> This means changing the two name servers in WordPress.com&rsquo;s domain panel, then connecting the domain in Cloudflare. Ben&rsquo;s step-by-step guide covers it.</li>
         <li><strong>Check everything</strong>, then export your WooCommerce orders and <strong>cancel Hostinger</strong> (and any plugin subscriptions).</li>
       </ol>
       <div class="tip">
-        <p><strong>Good to know:</strong> the site&rsquo;s files live on GitHub and its hosting is on Ben&rsquo;s account. If you ever want it fully separate from Ben, it can move to your own GitHub account and your own hosting in an afternoon. Cloudflare Pages and Netlify both have free plans that allow a shop. The domain, Stripe, Mailchimp and the podcast feed are all yours already.</p>
+        <p><strong>Good to know:</strong> the site&rsquo;s files live on your own GitHub account and its hosting on your own free Cloudflare account (moved off Ben&rsquo;s hosting in December 2026). The domain, Stripe, Mailchimp and the podcast feed are all yours too.</p>
       </div>
     </section>
 
     <section class="sources">
       <h3>Sources</h3>
       <ul>
-        <li><a href="https://vercel.com/pricing" target="_blank" rel="noopener">Vercel pricing</a>: Hobby is non-commercial only; Pro is $20/month with a $20 usage credit</li>
+        <li><a href="https://developers.cloudflare.com/workers/platform/pricing/" target="_blank" rel="noopener">Cloudflare Workers pricing</a>: the free plan includes 100,000 requests a day and D1 storage, with no card needed</li>
         <li><a href="https://stripe.com/gb/pricing" target="_blank" rel="noopener">Stripe UK pricing</a>: card rates, disputes, Payment Links</li>
         <li><a href="https://snipcart.com/pricing" target="_blank" rel="noopener">Snipcart pricing</a>: 2%, or $20/month under $1,000 in monthly sales</li>
         <li><a href="https://woocommerce.com/document/woopayments/fees-and-debits/fees/" target="_blank" rel="noopener">WooPayments fees</a>: UK 1.5% + &pound;0.25, plus 20% VAT on fees</li>
