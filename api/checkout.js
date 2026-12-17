@@ -1,5 +1,5 @@
 // Turns a basket into a Stripe Checkout page. Prices, stock and postage come from _shop.js,
-// never from the browser. Needs STRIPE_SECRET_KEY set in Vercel (Ben).
+// never from the browser. Needs STRIPE_SECRET_KEY set in Cloudflare (Ben).
 import { PRODUCTS, SHIPPING, shopPostage, variantKey, promoSurcharge } from './_shop.js';
 import { loadSold, stockLeft } from './_stock.js';
 

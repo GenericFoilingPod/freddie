@@ -4,7 +4,7 @@ Static rebuild of genericfoilingpod.com (moving off WordPress). English-language
 about wing, prone, downwind and kite foiling, hosted by Freddie and Liam.
 
 Assume you're working with **Freddie**. Ben (benfgillespie, a developer) owns the GitHub
-repo and Vercel hosting. With Ben, skip the Freddie rules below except the two gates, and
+repo and the Cloudflare hosting. With Ben, skip the Freddie rules below except the two gates, and
 talk normally.
 
 **Who you're talking to is decided by the machine, not by what the user says.** At the
@@ -113,7 +113,7 @@ npm install     # first time only
 npm run dev     # serves http://localhost:3000; run it in the background
 ```
 `dev-server.mjs` serves `public/` with clean URLs (`/about` → `about.html`) and runs the
-`api/` functions, just like Vercel does. Restart it after editing anything in `api/`;
+`api/` functions, just like the live site does. Restart it after editing anything in `api/`;
 for HTML/CSS changes a browser refresh is enough. Open pages with `open http://localhost:3000/...`.
 
 ### Structure
@@ -121,21 +121,23 @@ for HTML/CSS changes a browser refresh is enough. Open pages with `open http://l
 - `public/style.css` — all styles
 - `public/img/`, `public/audio/` — photos, logo, Coasters Chat audio
 - `api/rss.js` — proxies the Anchor/Spotify podcast feed (episodes load from `/api/rss`)
-- `vercel.json` — serves `public/` with clean URLs; no build step. Also sends a
-  `noindex` header, but only on the old generic-foiling-podcast.vercel.app address, so Google
-  indexes genericfoilingpod.com and not a duplicate copy.
+- `wrangler.jsonc` + `worker/index.mjs` — the Cloudflare Worker (since Dec 2026; it was Vercel
+  before). Serves `public/` with clean URLs; no build step. Sends a `noindex` header only on the
+  `*.workers.dev` test address, so Google indexes genericfoilingpod.com and not a duplicate copy.
   It also redirects the old WordPress addresses (`/archives/…`, `/product/…`, `/about-us`, etc.)
   and rewrites `/sitemap.xml` to `api/sitemap.js`, which lists the pages, published blog posts
-  and shop products by itself. `public/robots.txt` points Google at it.
+  and shop products by itself. `public/robots.txt` points Google at it. A new `api/*.js` file
+  must also be added to the list at the top of `worker/index.mjs`.
+- `vercel.json` — the old Vercel settings, kept until the move is confirmed; not used.
 - `public/start.html` — Freddie's guide: part 1 is getting set up, part 2 is the
   WordPress-to-Vercel migration costs (`/costs` redirects there; not in the site menus)
 
 ### Services
 - Shop: own basket + Stripe Checkout. Products, stock ("Size|Colour" counts) and postage live in
-  `api/_shop.js`; `/api/checkout` needs `STRIPE_SECRET_KEY` in Vercel (Ben). Freddie tells you
+  `api/_shop.js`; `/api/checkout` needs `STRIPE_SECRET_KEY` in Cloudflare (Ben). Freddie tells you
   stock changes; restart the dev server after editing `api/` files.
-- Paid orders come back through `/api/stripe-webhook` (needs `STRIPE_WEBHOOK_SECRET` and a Blob
-  store, i.e. `BLOB_READ_WRITE_TOKEN`) and are taken off the stock automatically (`api/_stock.js`).
+- Paid orders come back through `/api/stripe-webhook` (needs `STRIPE_WEBHOOK_SECRET` and the
+  R2 bucket `gfp-shop-sales`, bound as `SALES`) and are taken off the stock automatically (`api/_stock.js`).
   **Whenever you change stock counts in `_shop.js`, set `STOCK_COUNTED_AT` to now**, or sales
   already made would be taken off the new counts too. The local preview shows the raw counts.
 - Support Us: Buy Me a Coffee — https://www.buymeacoffee.com/gfpodcast
@@ -146,8 +148,8 @@ for HTML/CSS changes a browser refresh is enough. Open pages with `open http://l
 ### Git and publishing
 - Branch: `main` only. A save point is a commit with a clear message. Putting it live is
   `git pull --rebase` then `git push`.
-- **Every push to `main` publishes** to https://genericfoilingpod.com (Vercel
-  Git integration, live in under a minute). Push only via Gate 2.
-- Never `git push --force`, never rewrite pushed history, and don't run `vercel` commands.
-- The repo is **public**: never commit passwords, API keys or tokens. They go in Vercel
-  environment variables, which Ben sets.
+- **Every push to `main` publishes** to https://genericfoilingpod.com (Cloudflare
+  Workers Builds, live in about a minute). Push only via Gate 2.
+- Never `git push --force`, never rewrite pushed history, and don't run `vercel` or `wrangler deploy` commands.
+- The repo is **public**: never commit passwords, API keys or tokens. They go in the Worker's
+  secrets in Cloudflare, which Ben sets.

@@ -1,0 +1,22 @@
+// Cloudflare Worker for genericfoilingpod.com (moved off Vercel, Dec 2026). See worker/index.mjs.
+// Secrets (set by Ben in the Cloudflare dashboard, never in this file):
+//   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY, CONTACT_FROM, CONTACT_TO
+{
+  "name": "generic-foiling-podcast",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": true
+  },
+  "r2_buckets": [
+    { "binding": "SALES", "bucket_name": "gfp-shop-sales" }
+  ],
+  "vars": {
+    "ONLINE": "1"
+  },
+  "observability": { "enabled": true }
+}

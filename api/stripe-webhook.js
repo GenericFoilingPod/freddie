@@ -1,8 +1,8 @@
 // Stripe calls this when someone pays, and we take what they bought off the stock (_stock.js).
-// Needs STRIPE_WEBHOOK_SECRET (the endpoint's whsec_ signing secret) and BLOB_READ_WRITE_TOKEN
-// in Vercel (Ben). Stripe can't reach the local preview, so this only runs online.
+// Needs STRIPE_WEBHOOK_SECRET (the endpoint's whsec_ signing secret) set in Cloudflare (Ben)
+// and the SALES R2 bucket. Stripe can't reach the local preview, so this only runs online.
 import crypto from 'node:crypto';
-import { recordSale } from './_stock.js';
+import { recordSale, salesStoreReady } from './_stock.js';
 
 const TOLERANCE_SECONDS = 5 * 60;
 
@@ -29,8 +29,8 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
-  if (!secret || !process.env.BLOB_READ_WRITE_TOKEN) {
-    console.error('Stripe webhook: STRIPE_WEBHOOK_SECRET or BLOB_READ_WRITE_TOKEN not set');
+  if (!secret || !salesStoreReady()) {
+    console.error('Stripe webhook: STRIPE_WEBHOOK_SECRET or the SALES bucket is missing');
     return res.status(503).json({ error: 'Not configured' });
   }
 
