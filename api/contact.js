@@ -1,5 +1,5 @@
 // Contact form: checks the message for spam, then emails it to the podcast inbox.
-// Sending needs RESEND_API_KEY in Vercel (Ben). Optional: CONTACT_TO, CONTACT_FROM.
+// Sending needs RESEND_API_KEY in Cloudflare (Ben). Optional: CONTACT_TO, CONTACT_FROM.
 // Spam checks: a hidden trap box, a minimum time on the page, a limit per visitor, and a junk filter.
 
 const TOPICS = ['Guest or episode idea', 'Brand partnership or sponsorship', 'Gear question', 'Merch order', 'Just saying hi'];
@@ -54,7 +54,7 @@ export default async function handler(req, res) {
   const subject = `${topic} — from ${name}`;
   const key = process.env.RESEND_API_KEY;
   if (!key) {
-    if (process.env.VERCEL) return res.status(503).json({ error: 'The form isn’t switched on yet. Please email us directly.' });
+    if (process.env.ONLINE) return res.status(503).json({ error: 'The form isn’t switched on yet. Please email us directly.' });
     used();
     console.log('\n[contact form — preview only, not emailed]\n', subject, '\n', email, '\n', message, '\n');
     return res.status(200).json({ ok: true, preview: true });

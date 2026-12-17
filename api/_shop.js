@@ -10,7 +10,7 @@
 
 // When the stock counts below were last checked. Online orders after this time are taken off
 // them automatically (see _stock.js), so set it to now whenever you change any counts.
-export const STOCK_COUNTED_AT = '2026-11-30T15:35:01Z';
+export const STOCK_COUNTED_AT = '2026-12-17T15:45:00Z'; // 17 Dec: the 33 online orders since 30 Nov are already taken off the counts below
 
 export const PRODUCTS = [
   // ── New hamper-only products ─────────────────────────────────────────────
@@ -24,7 +24,7 @@ export const PRODUCTS = [
     fit: 'Regular',
     options: { Size: ['M', 'L', 'XL'], Colour: ['Off White', 'Black'] },
     colourPhotos: { 'Off White': '/img/shop/hamper-uhaul-tee-white-front.jpg', 'Black': '/img/shop/hamper-uhaul-tee-black-front.jpg' },
-    stock: { 'M|Off White': 3, 'L|Off White': 4, 'XL|Off White': 4, 'M|Black': 4, 'L|Black': 8, 'XL|Black': 5 }, // top-up added 14 Dec
+    stock: { 'M|Off White': 1, 'L|Off White': 0, 'XL|Off White': 4, 'M|Black': 1, 'L|Black': 3, 'XL|Black': 2 }, // top-up added 14 Dec
   },
   {
     id: 'gfp-nwa-tee',
@@ -36,7 +36,7 @@ export const PRODUCTS = [
     fit: 'Regular',
     options: { Size: ['M', 'L', 'XL'], Colour: ['Faded Coal', 'Faded Eucalyptus'] },
     colourPhotos: { 'Faded Coal': '/img/shop/hamper-nwa-tee-coal-front.jpg', 'Faded Eucalyptus': '/img/shop/hamper-nwa-tee-eucalyptus-front.jpg' },
-    stock: { 'M|Faded Coal': 2, 'L|Faded Coal': 1, 'XL|Faded Coal': 4, 'M|Faded Eucalyptus': 1, 'L|Faded Eucalyptus': 1, 'XL|Faded Eucalyptus': 2 },
+    stock: { 'M|Faded Coal': 1, 'L|Faded Coal': 0, 'XL|Faded Coal': 4, 'M|Faded Eucalyptus': 0, 'L|Faded Eucalyptus': 1, 'XL|Faded Eucalyptus': 2 },
   },
   {
     id: 'gfp-secret-spot-tee',
@@ -48,7 +48,7 @@ export const PRODUCTS = [
     fit: 'Regular',
     options: { Size: ['M', 'L', 'XL'], Colour: ['Faded Burgundy', 'Faded Navy'] },
     colourPhotos: { 'Faded Burgundy': '/img/shop/hamper-secret-spot-tee-burgundy-front.jpg', 'Faded Navy': '/img/shop/hamper-secret-spot-tee-navy-front.jpg' },
-    stock: { 'M|Faded Burgundy': 3, 'L|Faded Burgundy': 3, 'XL|Faded Burgundy': 4, 'M|Faded Navy': 2, 'L|Faded Navy': 2, 'XL|Faded Navy': 4 },
+    stock: { 'M|Faded Burgundy': 2, 'L|Faded Burgundy': 3, 'XL|Faded Burgundy': 3, 'M|Faded Navy': 1, 'L|Faded Navy': 0, 'XL|Faded Navy': 2 },
   },
   {
     id: 'gfp-logo-tee-new',
@@ -59,7 +59,7 @@ export const PRODUCTS = [
     description: 'The GFP logo tee.',
     fit: 'Regular',
     options: { Size: ['M', 'L', 'XL'] },
-    stock: { M: 3, L: 3, XL: 1 },
+    stock: { M: 1, L: 0, XL: 1 },
   },
   {
     id: 'gfp-generic-foiling-cap',
@@ -70,7 +70,7 @@ export const PRODUCTS = [
     description: 'The Generic Foiling 5-panel camp cap.',
     options: { Colour: ['Wine & Black', 'Navy & White', 'Grey, Blue & Green', 'Navy & Yellow', 'Black'] },
     colourPhotos: { 'Wine & Black': '/img/shop/hamper-gf-cap-wine-front.jpg', 'Navy & White': '/img/shop/hamper-gf-cap-navywhite-front.jpg', 'Grey, Blue & Green': '/img/shop/hamper-gf-cap-greenblue-front.jpg', 'Navy & Yellow': '/img/shop/hamper-gf-cap-navyyellow-front.jpg', 'Black': '/img/shop/hamper-gf-cap-black-front.jpg' },
-    stock: { 'Wine & Black': 3, 'Navy & White': 4, 'Grey, Blue & Green': 3, 'Navy & Yellow': 4, 'Black': 3 }, // top-up added 14 Dec
+    stock: { 'Wine & Black': 1, 'Navy & White': 2, 'Grey, Blue & Green': 2, 'Navy & Yellow': 0, 'Black': 2 }, // top-up added 14 Dec
   },
   {
     id: 'gfp-podcast-cap',
@@ -81,7 +81,7 @@ export const PRODUCTS = [
     description: 'The GFP Podcast 5-panel camp cap.',
     options: { Colour: ['Wine & Black', 'Navy & White', 'Grey, Blue & Green', 'Navy & Yellow', 'Black'] },
     colourPhotos: { 'Wine & Black': '/img/shop/hamper-podcast-cap-wine-front.jpg', 'Navy & White': '/img/shop/hamper-podcast-cap-navywhite-front.jpg', 'Grey, Blue & Green': '/img/shop/hamper-podcast-cap-greenblue-front.jpg', 'Navy & Yellow': '/img/shop/hamper-podcast-cap-navyyellow-front.jpg', 'Black': '/img/shop/hamper-podcast-cap-black-front.jpg' },
-    stock: { 'Wine & Black': 3, 'Navy & White': 3, 'Grey, Blue & Green': 3, 'Navy & Yellow': 3, 'Black': 3 },
+    stock: { 'Wine & Black': 3, 'Navy & White': 2, 'Grey, Blue & Green': 3, 'Navy & Yellow': 1, 'Black': 3 },
   },
   {
     id: 'gfp-coffee-bag',
@@ -111,7 +111,7 @@ export const PRODUCTS = [
     fit: 'Regular',
     options: { Size: ['Small', 'Medium', 'Large', 'X Large'], Colour: ['Blue', 'Black', 'Lilac'] },
     colourPhotos: { Black: '/img/shop/wang-lordz-black.webp', Blue: '/img/shop/wang-lordz-blue.webp', Lilac: '/img/shop/wang-lordz-lilac.webp' },
-    stock: { 'Small|Black': 1, 'Medium|Blue': 3, 'Medium|Black': 1, 'X Large|Blue': 2, 'X Large|Black': 2, 'Large|Lilac': 2 },
+    stock: { 'Small|Black': 0, 'Medium|Blue': 2, 'Medium|Black': 0, 'X Large|Blue': 2, 'X Large|Black': 2, 'Large|Lilac': 1 },
   },
   {
     id: 'gfp-beanie',

@@ -56,7 +56,7 @@ export default async function handler(req, res) {
   // 2. A note to the podcast inbox so you know who wants what
   const key = process.env.RESEND_API_KEY;
   if (!key) {
-    if (process.env.VERCEL) return res.status(503).json({ error: 'That isn’t switched on yet. Please email us directly.' });
+    if (process.env.ONLINE) return res.status(503).json({ error: 'That isn’t switched on yet. Please email us directly.' });
     console.log('\n[stock interest — preview only, not emailed]\n', email, 'wants', wanted, '\n');
     return res.status(200).json({ ok: true, preview: true });
   }
