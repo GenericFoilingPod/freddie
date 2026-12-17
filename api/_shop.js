@@ -24,7 +24,7 @@ export const PRODUCTS = [
     fit: 'Regular',
     options: { Size: ['M', 'L', 'XL'], Colour: ['Off White', 'Black'] },
     colourPhotos: { 'Off White': '/img/shop/hamper-uhaul-tee-white-front.jpg', 'Black': '/img/shop/hamper-uhaul-tee-black-front.jpg' },
-    stock: { 'M|Off White': 1, 'L|Off White': 0, 'XL|Off White': 4, 'M|Black': 1, 'L|Black': 3, 'XL|Black': 2 }, // top-up added 14 Dec
+    stock: { 'M|Off White': 1, 'L|Off White': 0, 'XL|Off White': 4, 'M|Black': 1, 'L|Black': 3, 'XL|Black': 1 }, // top-up added 14 Dec; one XL black taken out 17 Dec
   },
   {
     id: 'gfp-nwa-tee',
