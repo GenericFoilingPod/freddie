@@ -1,6 +1,6 @@
 // Stripe calls this when someone pays, and we take what they bought off the stock (_stock.js).
 // Needs STRIPE_WEBHOOK_SECRET (the endpoint's whsec_ signing secret) set in Cloudflare (Ben)
-// and the SALES R2 bucket. Stripe can't reach the local preview, so this only runs online.
+// and the SALES_DB D1 database. Stripe can't reach the local preview, so this only runs online.
 import crypto from 'node:crypto';
 import { recordSale, salesStoreReady } from './_stock.js';
 
@@ -30,7 +30,7 @@ export default async function handler(req, res) {
 
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
   if (!secret || !salesStoreReady()) {
-    console.error('Stripe webhook: STRIPE_WEBHOOK_SECRET or the SALES bucket is missing');
+    console.error('Stripe webhook: STRIPE_WEBHOOK_SECRET or the SALES_DB database is missing');
     return res.status(503).json({ error: 'Not configured' });
   }
 

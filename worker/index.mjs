@@ -3,7 +3,8 @@
 // - The redirects and rewrites that used to live in vercel.json are below.
 // - /api/* runs the same api/*.js handlers as before, through a small stand-in for
 //   Vercel's req/res helpers, so the handlers themselves barely changed.
-// - Shop sales (was Vercel Blob) are stored in the R2 bucket bound as SALES.
+// - Shop sales (was Vercel Blob) are stored in the D1 database bound as SALES_DB.
+// - www.genericfoilingpod.com redirects to genericfoilingpod.com.
 
 import checkout from '../api/checkout.js';
 import contact from '../api/contact.js';
@@ -22,7 +23,7 @@ import sitemap from '../api/sitemap.js';
 import spotify from '../api/spotify.js';
 import stripeWebhook from '../api/stripe-webhook.js';
 import subscribe from '../api/subscribe.js';
-import { setSalesBucket } from '../api/_stock.js';
+import { setSalesDb } from '../api/_stock.js';
 
 const API = {
   'checkout': checkout, 'contact': contact, 'episode': episode, 'blog-post': blogPost,
@@ -122,8 +123,13 @@ async function runHandler(handler, request, url, extraQuery) {
 
 export default {
   async fetch(request, env) {
-    setSalesBucket(env.SALES);
+    setSalesDb(env.SALES_DB);
     const url = new URL(request.url);
+
+    if (url.hostname.startsWith('www.')) {
+      url.hostname = url.hostname.slice(4);
+      return Response.redirect(url.toString(), 301);
+    }
 
     for (const [pattern, dest, permanent] of REDIRECTS) {
       const m = url.pathname.match(pattern);

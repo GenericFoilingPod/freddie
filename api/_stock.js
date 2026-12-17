@@ -1,38 +1,50 @@
 // Live stock: the counts in _shop.js minus anything sold since STOCK_COUNTED_AT.
-// Each paid order is saved to Cloudflare R2 (bucket gfp-shop-sales, bound as SALES) as
-// shop/sales/<checkout session id>.json by /api/stripe-webhook, so Stripe retrying a webhook
-// can't count a sale twice. (Before Dec 2026 these lived in Vercel Blob.)
-// Without the bucket (e.g. the local preview) it falls back to the _shop.js counts.
+// Each paid order is saved by /api/stripe-webhook as one row in the Cloudflare D1 database
+// bound as SALES_DB (table `sales`, keyed by the Checkout Session id), so Stripe retrying a
+// webhook can't count a sale twice. D1 is on Cloudflare's free plan with no card needed; the
+// database is created automatically on the first deploy. (Vercel Blob before Dec 2026.)
+// Without the database (e.g. the local preview) it falls back to the _shop.js counts.
 import { STOCK_COUNTED_AT, PRODUCTS, stockFor, variantKey } from './_shop.js';
 
-const PREFIX = 'shop/sales/';
-
-// The Worker (worker/index.mjs) hands over the R2 bucket on each request
-let bucket = null;
-export function setSalesBucket(b) { bucket = b || null; }
-export const salesStoreReady = () => Boolean(bucket);
+// The Worker (worker/index.mjs) hands over the D1 database on each request
+let db = null;
+let tableReady = null;
+export function setSalesDb(d) {
+  if (d !== db) tableReady = null;
+  db = d || null;
+}
+export const salesStoreReady = () => Boolean(db);
 const soldKey = (productId, variant) => `${productId}::${variant}`;
+
+function ensureTable() {
+  tableReady ??= db.batch([
+    db.prepare('CREATE TABLE IF NOT EXISTS sales (session_id TEXT PRIMARY KEY, items TEXT NOT NULL, hamper INTEGER NOT NULL DEFAULT 0, recorded_at TEXT NOT NULL)'),
+    db.prepare('CREATE INDEX IF NOT EXISTS sales_recorded_at ON sales (recorded_at)'),
+  ]).catch(err => { tableReady = null; throw err; });
+  return tableReady;
+}
+
+// Shop pages ask for stock on every view; keep the answer for a minute so a burst of
+// visitors (or bots) can't run through D1's free daily read allowance.
+const CACHE_MS = 60 * 1000;
+let cache = null;
 
 // { "gfp-beanie::Chocolate": 2, ... } for sales since the last stock count
 export async function loadSold() {
-  if (!bucket) return {};
-  const since = new Date(STOCK_COUNTED_AT);
-  const keys = [];
-  let cursor;
-  do {
-    const page = await bucket.list({ prefix: PREFIX, cursor });
-    keys.push(...page.objects.filter(o => new Date(o.uploaded) >= since).map(o => o.key));
-    cursor = page.truncated ? page.cursor : undefined;
-  } while (cursor);
+  if (!db) return {};
+  if (cache && Date.now() - cache.at < CACHE_MS) return cache.sold;
+  await ensureTable();
+  const since = new Date(STOCK_COUNTED_AT).toISOString();
+  const { results } = await db.prepare('SELECT items FROM sales WHERE recorded_at >= ?').bind(since).all();
 
   const sold = {};
-  const sales = await Promise.all(keys.map(k => bucket.get(k).then(o => o.json())));
-  for (const sale of sales) {
-    for (const [productId, variant, qty] of sale.items) {
+  for (const row of results) {
+    for (const [productId, variant, qty] of JSON.parse(row.items)) {
       const key = soldKey(productId, variant);
       sold[key] = (sold[key] || 0) + qty;
     }
   }
+  cache = { at: Date.now(), sold };
   return sold;
 }
 
@@ -50,9 +62,11 @@ export function withLiveStock(product, sold) {
 
 // items: [[productId, variant, qty], ...] as stored in the Checkout Session metadata
 export async function recordSale(sessionId, items, extra = {}) {
-  if (!bucket) throw new Error('Sales bucket not available');
-  await bucket.put(`${PREFIX}${sessionId}.json`, JSON.stringify({ items, ...extra }), {
-    httpMetadata: { contentType: 'application/json' },
-  });
+  if (!db) throw new Error('Sales database not available');
+  await ensureTable();
+  await db.prepare('INSERT OR IGNORE INTO sales (session_id, items, hamper, recorded_at) VALUES (?, ?, ?, ?)')
+    .bind(sessionId, JSON.stringify(items), extra.hamper ? 1 : 0, new Date().toISOString())
+    .run();
+  cache = null;
 }
 

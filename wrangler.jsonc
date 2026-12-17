@@ -1,5 +1,5 @@
 // Cloudflare Worker for genericfoilingpod.com (moved off Vercel, Dec 2026). See worker/index.mjs.
-// Secrets (set by Ben in the Cloudflare dashboard, never in this file):
+// Secrets (set in the Cloudflare dashboard, never in this file):
 //   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY, CONTACT_FROM, CONTACT_TO
 {
   "name": "generic-foiling-podcast",
@@ -12,8 +12,10 @@
     "html_handling": "auto-trailing-slash",
     "run_worker_first": true
   },
-  "r2_buckets": [
-    { "binding": "SALES", "bucket_name": "gfp-shop-sales" }
+  // Shop sales. No database_id on purpose: the first deploy creates the D1 database in
+  // whichever Cloudflare account deploys it (free plan, no card needed).
+  "d1_databases": [
+    { "binding": "SALES_DB" }
   ],
   "vars": {
     "ONLINE": "1"
