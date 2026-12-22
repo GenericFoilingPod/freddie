@@ -48,7 +48,7 @@ export const PRODUCTS = [
     fit: 'Regular',
     options: { Size: ['M', 'L', 'XL'], Colour: ['Faded Burgundy', 'Faded Navy'] },
     colourPhotos: { 'Faded Burgundy': '/img/shop/hamper-secret-spot-tee-burgundy-front.jpg', 'Faded Navy': '/img/shop/hamper-secret-spot-tee-navy-front.jpg' },
-    stock: { 'M|Faded Burgundy': 2, 'L|Faded Burgundy': 3, 'XL|Faded Burgundy': 3, 'M|Faded Navy': 1, 'L|Faded Navy': 0, 'XL|Faded Navy': 2 },
+    stock: { 'M|Faded Burgundy': 2, 'L|Faded Burgundy': 3, 'XL|Faded Burgundy': 3, 'M|Faded Navy': 0, 'L|Faded Navy': 0, 'XL|Faded Navy': 2 },
   },
   {
     id: 'gfp-logo-tee-new',
